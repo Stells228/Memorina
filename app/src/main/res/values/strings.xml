@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Меморина</string>
+    <string name="title">Мемы замёрзли</string>
+    <string name="hint">Удерживай открытую карту, чтобы рассмотреть мем</string>
+    <string name="pairs_left">Осталось замёрзших пар: %1$d из %2$d</string>
+
+    <!-- нижняя панель -->
+    <string name="nav_restart">Заново</string>
+    <string name="nav_mode">карт</string>
+    <string name="nav_calendar">календарь</string>
+    <string name="nav_calendar_count">%1$d/31</string>
+
+    <!-- баннер при начале партии (рисуется на поле) -->
+    <string name="banner_new_game">Новая партия: %1$d карт ❄</string>
+
+    <!-- панель выбора режима -->
+    <string name="mode_title">Сколько карт на столе?</string>
+    <string name="mode_hint">Тяни снежинку: чем больше карт, тем сложнее</string>
+    <string name="mode_start">Начать партию</string>
+    <string name="mode_cards">%1$d карт</string>
+
+    <!-- победа -->
+    <string name="win_title">Победа!</string>
+    <string name="win_new_window">Все пары растаяли, и окошко «%1$d декабря» оттаяло!</string>
+    <string name="win_old_window">Все мемы этой партии уже в календаре — держи новое предсказание</string>
+    <string name="win_all_done">Весь календарь разморожен! С Новым годом!</string>
+    <string name="btn_play_again">Играть ещё</string>
+    <string name="btn_open_calendar">Календарь</string>
+    <string name="btn_close">Закрыть</string>
+
+    <!-- календарь -->
+    <string name="calendar_title">До Нового года</string>
+    <string name="cd_days">дней</string>
+    <string name="cd_hours">часов</string>
+    <string name="cd_minutes">минут</string>
+    <string name="calendar_progress">Разморожено окошек: %1$d из 31</string>
+    <string name="calendar_done">Все мемы разморожены! С Новым годом!</string>
+    <string name="calendar_frozen">Окошко %1$d декабря ещё заморожено. Выиграй партию, чтобы его растопить!</string>
+    <string name="calendar_day">%1$d декабря</string>
+    <string name="nav_back">к игре</string>
+    <string name="nav_reset">заморозить</string>
+    <string name="reset_question">Снова заморозить все 31 окошко? Прогресс календаря пропадёт.</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="zto">0/31</string>
+    <string name="snezh">❄ 8</string>
+    <string name="restart">↻</string>
+    <string name="snezhone">❄</string>
+    <string name="back">←</string>
+</resources>

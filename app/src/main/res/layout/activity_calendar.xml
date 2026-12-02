@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream"
+    tools:context=".CalendarActivity">
+
+    <!-- бледные снежинки на кремовом фоне -->
+    <com.example.memorycanvas.SnowPatternView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="110dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:text="@string/calendar_title"
+                android:textColor="@color/red"
+                android:textSize="28sp"
+                android:textStyle="bold|italic" />
+
+            <!-- Обратный отсчёт: дни : часы : минуты -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/cdDays" style="@style/CountNumber" />
+
+                    <TextView style="@style/CountLabel" android:text="@string/cd_days" />
+                </LinearLayout>
+
+                <TextView style="@style/CountColon" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/cdHours" style="@style/CountNumber" />
+
+                    <TextView style="@style/CountLabel" android:text="@string/cd_hours" />
+                </LinearLayout>
+
+                <TextView style="@style/CountColon" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/cdMinutes" style="@style/CountNumber" />
+
+                    <TextView style="@style/CountLabel" android:text="@string/cd_minutes" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/calendarStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="serif"
+                android:textColor="@color/green"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Мозаика из 31 окошка (Canvas). Высота считается сама. -->
+            <com.example.memorycanvas.AdventView
+                android:id="@+id/advent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="48dp"
+        android:layout_marginRight="48dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/nav_bar_bg"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <LinearLayout style="@style/NavItem" android:onClick="onBackClick">
+
+            <TextView style="@style/NavIcon" android:text="@string/back" />
+
+            <TextView style="@style/NavLabel" android:text="@string/nav_back" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/NavItem" android:onClick="onResetClick">
+
+            <TextView style="@style/NavIcon" android:text="@string/snezhone" />
+
+            <TextView style="@style/NavLabel" android:text="@string/nav_reset" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

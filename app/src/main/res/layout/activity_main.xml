@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Игровое поле: небо, гирлянда, снег, холмы и карты - использую Canvas -->
+    <com.example.memorycanvas.TilesView
+        android:id="@+id/view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Заголовок поверх поля (под гирляндой) -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:paddingTop="40dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:text="@string/title"
+            android:textColor="@color/snow"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:shadowColor="#80000000"
+            android:shadowDy="2"
+            android:shadowRadius="4" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="serif"
+            android:textColor="@color/cream"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/hint"
+            android:textColor="@color/frost_text"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Затемнение под панелью выбора режима -->
+    <View
+        android:id="@+id/dim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/dim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
+    <!-- Панель выбора режима: выезжает снизу по кнопке «карт» -->
+    <FrameLayout
+        android:id="@+id/modePanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginBottom="108dp"
+        android:visibility="invisible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/paper_bg"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="24dp"
+            android:paddingRight="18dp"
+            android:paddingBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:text="@string/mode_title"
+                android:textColor="@color/green"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/modeValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:textColor="@color/red"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <com.example.memorycanvas.ModeSlider
+                android:id="@+id/modeSlider"
+                android:layout_width="match_parent"
+                android:layout_height="76dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/mode_hint"
+                android:textColor="#8A7A66"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnStart"
+                style="@style/PillButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/mode_start" />
+        </LinearLayout>
+
+        <!-- скотч, которым приклеена записка -->
+        <View
+            android:layout_width="96dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|center_horizontal"
+            android:background="@drawable/tape"
+            android:rotation="-3" />
+    </FrameLayout>
+
+    <!-- Нижняя красная панель -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="24dp"
+        android:layout_marginRight="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/nav_bar_bg"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <LinearLayout
+            android:id="@+id/btnRestart"
+            style="@style/NavItem"
+            android:onClick="onNewGameClick">
+
+            <TextView style="@style/NavIcon" android:text="@string/restart" />
+
+            <TextView style="@style/NavLabel" android:text="@string/nav_restart" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMode"
+            style="@style/NavItem"
+            android:onClick="onModeClick">
+
+            <TextView
+                android:id="@+id/modeIcon"
+                style="@style/NavIcon"
+                android:text="@string/snezh" />
+
+            <TextView style="@style/NavLabel" android:text="@string/nav_mode" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnCalendar"
+            style="@style/NavItem"
+            android:onClick="onCalendarClick">
+
+            <TextView
+                android:id="@+id/calendarIcon"
+                style="@style/NavIcon"
+                android:text="@string/zto" />
+
+            <TextView style="@style/NavLabel" android:text="@string/nav_calendar" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
